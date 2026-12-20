@@ -41,6 +41,46 @@ Reads temperature and humidity every three seconds and prints CSV data to the se
 2. Connect the sensor and upload the sketch to your board.
 3. Open Serial Monitor at 115200 baud. A bare DHT11 may need a pull-up resistor on DATA.
 
+### 3. Distributed Sensor Aggregation
+A local client sends batches of readings to two worker processes concurrently and combines their sums and counts into a weighted average.
+
+[Open the Python example](distributed-systems/sensor_cluster.py)
+
+Run these commands in three terminals from the distributed-systems folder:
+
+    python sensor_cluster.py worker --port 8001
+    python sensor_cluster.py worker --port 8002
+    python sensor_cluster.py client
+
+The workers run on localhost for a reproducible demonstration. The sample result is 22.60 C. Stop workers with Ctrl+C.
+
+### 4. Business Intelligence Sales Pipeline
+An illustrative ETL workflow loads sample CSV records into SQLite, aggregates monthly revenue and gross margin with SQL, and exports a CSV report.
+
+[Open the Python example](business-intelligence/sales_bi.py)
+
+From the business-intelligence folder run:
+
+    python sales_bi.py > monthly_report.csv
+
+Open the resulting CSV in Excel or a BI dashboard tool. The data is synthetic.
+
+### 5. Arduino Educational Bench
+An interactive teaching sketch combines a DHT11 sensor, LCD, potentiometer-controlled LED and a button-controlled temperature alarm.
+
+[Open the Arduino sketch](arduino-educational-bench/arduino-educational-bench.ino)
+
+| Component | Arduino Uno |
+| --- | --- |
+| DHT11 data | D3 |
+| LED with 220 ohm resistor | D9 |
+| Button to GND | D2 |
+| Buzzer | D8 |
+| Potentiometer wiper | A0 |
+| LCD SDA / SCL | A4 / A5 |
+
+Connect module power and ground as appropriate. Install the Adafruit DHT and LiquidCrystal_I2C libraries. The button toggles the alarm, which sounds at 30 C or above. Adjust the LCD address if needed.
+
 ## Further work
 - Add a documented data pipeline to store ESP32 readings in InfluxDB.
 - Develop the Arduino Smart Assistant prototype with a Raspberry Pi and an educational interface.
