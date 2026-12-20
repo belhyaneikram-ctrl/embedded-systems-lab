@@ -1,10 +1,10 @@
-# Embedded Systems Lab
+# Embedded Systems & Applied Computing Lab
 
 Arduino and ESP32 examples for learning embedded programming. These sketches were written as starting points for the project ideas and have not been tested on physical boards.
 
 ## Projects
 
-### 1. Arduino LCD Runner
+### 1. LCD Platform Game
 A joystick-controlled platform game on a 16×2 I2C LCD. Press the joystick button to start or retry. Press it again or move the Y axis upward to jump. Each obstacle cleared adds one point.
 
 [Open the sketch](arduino-lcd-runner/arduino-lcd-runner.ino)
@@ -23,7 +23,7 @@ A joystick-controlled platform game on a 16×2 I2C LCD. Press the joystick butto
 2. Open the sketch and select Arduino Uno and the correct port.
 3. Upload and press the joystick button. Adjust the LCD address (default 0x27) or joystick threshold if your module differs.
 
-### 2. ESP32 DHT11 Monitor
+### 2. ESP32 Environmental Monitor
 Reads temperature and humidity every three seconds and prints CSV data to the serial monitor. This is a starting point for a future InfluxDB integration.
 
 [Open the sketch](esp32-dht11-monitor/esp32-dht11-monitor.ino)
@@ -41,7 +41,7 @@ Reads temperature and humidity every three seconds and prints CSV data to the se
 2. Connect the sensor and upload the sketch to your board.
 3. Open Serial Monitor at 115200 baud. A bare DHT11 may need a pull-up resistor on DATA.
 
-### 3. Distributed Sensor Aggregation
+### 3. Distributed Sensor Data Aggregation
 A local client sends batches of readings to two worker processes concurrently and combines their sums and counts into a weighted average.
 
 [Open the Python example](distributed-systems/sensor_cluster.py)
@@ -54,7 +54,7 @@ Run these commands in three terminals from the distributed-systems folder:
 
 The workers run on localhost for a reproducible demonstration. The sample result is 22.60 C. Stop workers with Ctrl+C.
 
-### 4. Business Intelligence Sales Pipeline
+### 4. Sales Analytics ETL Pipeline
 An illustrative ETL workflow loads sample CSV records into SQLite, aggregates monthly revenue and gross margin with SQL, and exports a CSV report.
 
 [Open the Python example](business-intelligence/sales_bi.py)
@@ -65,7 +65,7 @@ From the business-intelligence folder run:
 
 Open the resulting CSV in Excel or a BI dashboard tool. The data is synthetic.
 
-### 5. Arduino Educational Bench
+### 5. Arduino Electronics Teaching Bench
 An interactive teaching sketch combines a DHT11 sensor, LCD, potentiometer-controlled LED and a button-controlled temperature alarm.
 
 [Open the Arduino sketch](arduino-educational-bench/arduino-educational-bench.ino)
